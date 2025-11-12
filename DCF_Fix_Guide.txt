@@ -1,0 +1,310 @@
+================================================================================
+DCF SHEETS FIX GUIDE - CNQ 67.xlsx
+Issues Found and Corrections Needed
+================================================================================
+
+OVERVIEW:
+I've identified several critical errors in your DCF - FCFF and DCF - FCFE sheets.
+This guide provides the exact fixes needed.
+
+================================================================================
+PART 1: DCF - FCFF SHEET ISSUES
+================================================================================
+
+ISSUE 1: Exit Multiple Value Too High
+--------------------------------------
+Location: Cell D9
+Current Value: 8
+Problem: 8x EV/EBITDA is too high for CNQ
+Correct Value: 4.5x (base case)
+
+Fix:
+1. Change D9 from 8 to 4.5
+2. Or use: 4.5 (base), 5.5 (bull), 3.5 (bear)
+
+ISSUE 2: Terminal Year EBITDA Formula is WRONG
+------------------------------------------------
+Location: Cell D41
+Current Formula: =D9
+Problem: This references the exit multiple, not EBITDA!
+Correct Formula: =N18*(1+D33)
+
+Fix:
+Change D41 formula from: =D9
+To: =N18*(1+D33)
+
+Explanation:
+• N18 = Final year EBITDA (column N, row 18)
+• D33 = Terminal growth rate (1.5%)
+• Formula: Final Year EBITDA × (1 + Growth Rate)
+
+ISSUE 3: Exit Multiple Formula is WRONG
+-----------------------------------------
+Location: Cell D42
+Current Formula: =N18*(1+D33)
+Problem: This calculates EBITDA, not the exit multiple!
+Correct Formula: =D9
+
+Fix:
+Change D42 formula from: =N18*(1+D33)
+To: =D9
+
+Explanation:
+• D9 = Exit Multiple - EV/EBITDA (should be 4.5x)
+• This should simply reference the exit multiple assumption
+
+ISSUE 4: Terminal Value Formula is Correct (but depends on fixes above)
+-----------------------------------------------------------------------
+Location: Cell D44
+Current Formula: =D41*D42
+This is correct IF D41 and D42 are fixed above.
+
+After fixes:
+• D41 = Terminal Year EBITDA (e.g., $8,500M)
+• D42 = Exit Multiple (4.5x)
+• D44 = Terminal EV = $8,500M × 4.5 = $38,250M
+
+ISSUE 5: PV of Terminal Value Formula is Correct
+-------------------------------------------------
+Location: Cell D46
+Current Formula: =D44/((1+D43)^D45)
+This is correct.
+
+After fixes:
+• D44 = Terminal EV (e.g., $38,250M)
+• D43 = WACC (9.57%)
+• D45 = Time Period (5 years)
+• D46 = PV of Terminal Value = $38,250M / (1.0957)^5 = $24,200M
+
+================================================================================
+PART 2: DCF - FCFE SHEET ISSUES
+================================================================================
+
+ISSUE 1: Exit Multiple Value Too Low
+--------------------------------------
+Location: Cell D9
+Current Value: 7
+Problem: 7x P/E is too low for CNQ
+Correct Value: 10.0x (base case)
+
+Fix:
+1. Change D9 from 7 to 10.0
+2. Or use: 10.0 (base), 12.0 (bull), 8.0 (bear)
+
+ISSUE 2: Terminal Year Metric is WRONG
+----------------------------------------
+Location: Cell D48
+Current Formula: =N21*(1+D39)
+Problem: 
+• N21 appears to be EBIT, not Net Income
+• For FCFE (P/E multiple), we need Net Income, not EBITDA/EBIT
+• D39 might be wrong reference
+
+Correct Formula: =N23*(1+D39)
+
+Fix:
+Change D48 formula from: =N21*(1+D39)
+To: =N23*(1+D39)
+
+Explanation:
+• N23 = Final year Net Income (column N, row 23)
+• D39 = Terminal growth rate (1.5%)
+• Formula: Final Year Net Income × (1 + Growth Rate)
+
+Note: If D39 is not the growth rate, check what cell contains the terminal
+growth rate (should be D8 or D39). Use that cell reference.
+
+ISSUE 3: Exit Multiple Formula is Correct
+------------------------------------------
+Location: Cell D47
+Current Formula: =D9
+This is correct (but D9 value needs to be fixed to 10.0)
+
+ISSUE 4: Terminal Equity Value Formula Needs to be Added
+---------------------------------------------------------
+Location: Should be after D48 (Terminal Year Net Income)
+
+You need a cell that calculates:
+Terminal Equity Value = Terminal Year Net Income × P/E Multiple
+
+Suggested Location: Cell D50
+Formula: =D48*D47
+
+Where:
+• D48 = Terminal Year Net Income
+• D47 = Exit Multiple (P/E)
+
+ISSUE 5: PV of Terminal Equity Value Formula Needs to be Added
+----------------------------------------------------------------
+Location: Should be after Terminal Equity Value
+
+Suggested Location: Cell D51
+Formula: =D50/((1+D49)^D43)
+
+Where:
+• D50 = Terminal Equity Value
+• D49 = Cost of Equity (discount rate)
+• D43 = Time Period (5 years)
+
+================================================================================
+PART 3: SUMMARY OF FIXES NEEDED
+================================================================================
+
+DCF - FCFF SHEET:
+------------------
+1. Cell D9: Change from 8 to 4.5 (Exit Multiple - EV/EBITDA)
+2. Cell D41: Change from =D9 to =N18*(1+D33) (Terminal Year EBITDA)
+3. Cell D42: Change from =N18*(1+D33) to =D9 (Exit Multiple)
+
+DCF - FCFE SHEET:
+------------------
+1. Cell D9: Change from 7 to 10.0 (Exit Multiple - P/E)
+2. Cell D48: Change from =N21*(1+D39) to =N23*(1+D39) (Terminal Year Net Income)
+3. Add Cell D50: =D48*D47 (Terminal Equity Value)
+4. Add Cell D51: =D50/((1+D49)^D43) (PV of Terminal Equity Value)
+
+================================================================================
+PART 4: STEP-BY-STEP FIX INSTRUCTIONS
+================================================================================
+
+STEP 1: Fix DCF - FCFF Sheet
+-----------------------------
+
+1. Open CNQ 67.xlsx
+2. Go to "DCF - FCFF" sheet
+3. Find Cell D9 (Exit Multiple - EV/EBITDA)
+   • Current: 8
+   • Change to: 4.5
+4. Find Cell D41 (Terminal Year EBITDA)
+   • Current formula: =D9
+   • Change to: =N18*(1+D33)
+5. Find Cell D42 (Exit Multiple)
+   • Current formula: =N18*(1+D33)
+   • Change to: =D9
+6. Verify Cell D44 (Terminal Value)
+   • Should now show: Terminal Year EBITDA × 4.5
+   • Example: If N18 = $8,288M, D41 = $8,412M, D44 = $37,854M
+7. Verify Cell D46 (PV of Terminal Value)
+   • Should now show discounted terminal value
+   • Example: $37,854M / (1.0957)^5 = $23,960M
+
+STEP 2: Fix DCF - FCFE Sheet
+-----------------------------
+
+1. Go to "DCF - FCFE" sheet
+2. Find Cell D9 (Exit Multiple - P/E)
+   • Current: 7
+   • Change to: 10.0
+3. Find Cell D48 (Terminal Year EBITDA)
+   • Current formula: =N21*(1+D39)
+   • Change to: =N23*(1+D39)
+   • Note: Also change the label in C48 from "Terminal Year EBITDA" to
+     "Terminal Year Net Income"
+4. Add Cell D50 (Terminal Equity Value)
+   • Label in C50: "Terminal Equity Value"
+   • Formula: =D48*D47
+5. Add Cell D51 (PV of Terminal Equity Value)
+   • Label in C51: "PV of Terminal Equity Value"
+   • Formula: =D50/((1+D49)^D43)
+6. Verify calculations:
+   • If N23 = $6,202M, D48 = $6,295M (with 1.5% growth)
+   • D50 = $6,295M × 10.0 = $62,950M
+   • D51 = $62,950M / (1.1073)^5 = $38,800M
+
+STEP 3: Verify Both Methods Yield Similar Equity Values
+--------------------------------------------------------
+
+After fixes:
+• FCFF Method: Enterprise Value - Net Debt = Equity Value
+• FCFE Method: Direct Equity Value calculation
+
+Both should yield similar equity values (within 10-20% is acceptable).
+
+================================================================================
+PART 5: EXPECTED RESULTS AFTER FIXES
+================================================================================
+
+DCF - FCFF SHEET (After Fixes):
+--------------------------------
+Assumptions:
+• WACC: 9.57%
+• Terminal Growth Rate: 1.5%
+• Exit Multiple (EV/EBITDA): 4.5x
+
+Calculations:
+• Final Year EBITDA (N18): ~$8,288M
+• Terminal Year EBITDA (D41): $8,288M × 1.015 = $8,412M
+• Terminal EV (D44): $8,412M × 4.5 = $37,854M
+• PV of Terminal EV (D46): $37,854M / (1.0957)^5 = $23,960M
+
+DCF - FCFE SHEET (After Fixes):
+--------------------------------
+Assumptions:
+• Cost of Equity: 10.73%
+• Terminal Growth Rate: 1.5%
+• Exit Multiple (P/E): 10.0x
+
+Calculations:
+• Final Year Net Income (N23): ~$6,202M
+• Terminal Year Net Income (D48): $6,202M × 1.015 = $6,295M
+• Terminal Equity Value (D50): $6,295M × 10.0 = $62,950M
+• PV of Terminal Equity (D51): $62,950M / (1.1073)^5 = $38,800M
+
+================================================================================
+PART 6: VALIDATION CHECKS
+================================================================================
+
+After making fixes, validate:
+
+1. CHECK EXIT MULTIPLES:
+   • FCFF: EV/EBITDA = 4.5x (reasonable for CNQ: 3.5-5.5x range)
+   • FCFE: P/E = 10.0x (reasonable for CNQ: 8-12x range)
+
+2. CHECK TERMINAL YEAR METRICS:
+   • FCFF: Terminal Year EBITDA should be Final Year EBITDA × 1.015
+   • FCFE: Terminal Year Net Income should be Final Year Net Income × 1.015
+
+3. CHECK TERMINAL VALUES:
+   • FCFF: Terminal EV = Terminal Year EBITDA × 4.5
+   • FCFE: Terminal Equity Value = Terminal Year Net Income × 10.0
+
+4. CHECK PV OF TERMINAL VALUES:
+   • FCFF: PV = Terminal EV / (1 + WACC)^5
+   • FCFE: PV = Terminal Equity Value / (1 + Cost of Equity)^5
+
+5. CHECK REASONABLENESS:
+   • Implied EV/EBITDA = Enterprise Value / Final Year EBITDA
+   • Should be within 3.5-6.0x range for CNQ
+   • Implied P/E = Equity Value / Final Year Net Income
+   • Should be within 8-12x range for CNQ
+
+================================================================================
+PART 7: QUICK REFERENCE - FORMULAS TO COPY
+================================================================================
+
+DCF - FCFF SHEET:
+------------------
+Cell D9: 4.5
+Cell D41: =N18*(1+D33)
+Cell D42: =D9
+
+DCF - FCFE SHEET:
+------------------
+Cell D9: 10.0
+Cell D48: =N23*(1+D39)
+Cell D50: =D48*D47
+Cell D51: =D50/((1+D49)^D43)
+
+================================================================================
+END OF FIX GUIDE
+================================================================================
+
+After making these fixes, your DCF models should calculate terminal values
+correctly using the exit multiple method. Both FCFF and FCFE methods should
+yield similar equity values.
+
+For questions or clarifications, refer to:
+• Exit_Multiple_Calculation_Guide.txt (detailed explanation)
+• Your DCF - FCFF and DCF - FCFE sheets
+• CNQ_Forecasting_Assumptions_Guide.txt (assumptions guide)
+

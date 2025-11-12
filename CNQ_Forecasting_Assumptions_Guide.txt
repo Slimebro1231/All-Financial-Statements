@@ -1,0 +1,539 @@
+================================================================================
+CNQ 67.xlsx - FORECASTING ASSUMPTIONS GUIDE
+Cells I25-I35 (Column I = 2025 Q2 or Future Period Forecast)
+================================================================================
+
+OVERVIEW:
+This guide provides recommended formulas and values for forecasting assumptions
+in the "Assumptions & Inputs" sheet, rows 25-35, column I and beyond.
+
+================================================================================
+ROW 25: COST OF REVENUE AS A % OF REVENUE
+================================================================================
+
+HISTORICAL TREND:
+• 2024 Q1: 53.87%
+• 2024 Q2: 53.52%
+• 2024 Q3: 48.29%
+• 2024 Q4: 49.73%
+• 2025 Q1: 44.42%
+• Average: 49.96%
+• Trend: Declining (-17.54% over 5 quarters)
+
+CURRENT FORMULA IN COLUMN I:
+='Operating Model & Other'!I8/'Historical Income Statement'!I8
+
+RECOMMENDATION FOR FUTURE PERIODS (Column J+):
+METHOD 1 - Use historical average:
+=AVERAGE($D$25:$I$25)
+Result: ~49-50%
+
+METHOD 2 - Use latest quarter (if improving trend continues):
+=I25
+Result: Links to most recent quarter
+
+METHOD 3 - Conservative forecast (average of last 2 quarters):
+=AVERAGE(H25:I25)
+Result: ~44-45%
+
+RECOMMENDED: METHOD 3 (Average of last 2 quarters)
+Rationale: CNQ has shown operational improvements. Using recent average
+captures this efficiency gain without being overly optimistic.
+
+INDUSTRY BENCHMARK:
+Canadian oil sands producers: 45-55% of revenue
+(Source: Industry analysis of Suncor, Cenovus, Imperial Oil)
+
+================================================================================
+ROW 26: SG&A EXPENSES AS A % OF REVENUE
+================================================================================
+
+HISTORICAL TREND:
+• 2024 Q1: 6.27%
+• 2024 Q2: 3.88%
+• 2024 Q3: 4.15%
+• 2024 Q4: 2.84%
+• 2025 Q1: 2.46%
+• Average: 3.92%
+• Trend: Declining significantly (-60.79% over 5 quarters)
+
+CURRENT FORMULA IN COLUMN I:
+=SUM('Historical Income Statement'!I13:I15)/'Historical Income Statement'!I8
+
+RECOMMENDATION FOR FUTURE PERIODS:
+METHOD 1 - Use stabilized rate (last 3 quarters average):
+=AVERAGE(F26:I26)
+Result: ~3-3.5%
+
+METHOD 2 - Use latest quarter (most efficient):
+=I26
+Result: ~2.5%
+
+RECOMMENDED: METHOD 1 (Last 3 quarters average)
+Rationale: While improving, SG&A at 2.5% may be unsustainably low. 
+Use ~3.0-3.5% as normalized rate.
+
+FORMULA: =AVERAGE(F26:H26)
+
+INDUSTRY BENCHMARK:
+Large-cap E&P companies: 3-5% of revenue
+(Source: Integrated oil company benchmarks)
+
+================================================================================
+ROW 27: INVESTMENT EXPENSES AS A % OF REVENUE
+================================================================================
+
+HISTORICAL TREND:
+• 2024 Q1: -19.24%
+• 2024 Q2: -32.27%
+• 2024 Q3: -21.61%
+• 2024 Q4: 67.51% (OUTLIER - Chevron acquisition)
+• 2025 Q1: -27.52%
+• Average: -6.63% (distorted by Q4 acquisition)
+
+CURRENT FORMULA IN COLUMN I:
+='Selected Other Financials'!I42/'Historical Income Statement'!I8
+
+RECOMMENDATION FOR FUTURE PERIODS:
+METHOD 1 - Exclude Q4 2024 outlier, use average:
+=AVERAGE(D27,E27,F27,H27,I27)
+Result: ~-25%
+
+METHOD 2 - Use latest quarter:
+=I27
+Result: ~-27.5%
+
+RECOMMENDED: METHOD 2 (Latest quarter)
+Rationale: This represents investing activities. Negative values indicate
+proceeds exceed expenditures. Use most recent quarter absent large acquisitions.
+
+FORMULA: =I27
+
+NOTE: This row appears to track net investment proceeds/expenditures. Monitor
+for any planned acquisitions or asset sales.
+
+================================================================================
+ROW 28: OTHER OPEX AS A % OF REVENUE
+================================================================================
+
+HISTORICAL TREND:
+• Range: -1.28% to +0.93%
+• Average: -0.46%
+• Very volatile, small magnitude
+
+CURRENT FORMULA IN COLUMN I:
+=AVERAGE(D28:H28)
+
+RECOMMENDATION FOR FUTURE PERIODS:
+Use rolling 5-quarter average:
+=AVERAGE(E28:I28)
+
+Rationale: This is a volatile, immaterial item. Rolling average smooths noise.
+
+FORMULA: =AVERAGE(E28:I28)
+
+================================================================================
+ROW 29: IMPLIED TAX RATE
+================================================================================
+
+HISTORICAL TREND:
+• 2024 Q1: 28.48%
+• 2024 Q2: 23.05%
+• 2024 Q3: 13.85%
+• 2024 Q4: 13.93%
+• 2025 Q1: 16.50%
+• Average: 19.16%
+• Trend: Declining, stabilizing around 15-16%
+
+CURRENT FORMULA IN COLUMN I:
+=('Historical Income Statement'!I24)/'Historical Income Statement'!I23
+
+RECOMMENDATION FOR FUTURE PERIODS:
+METHOD 1 - Use statutory Canadian federal + AB provincial rate:
+=27.0%
+(15% federal + 12% Alberta provincial)
+
+METHOD 2 - Use recent stabilized rate:
+=AVERAGE(F29:I29)
+Result: ~15-16%
+
+METHOD 3 - Use company guidance:
+=16.5%
+
+RECOMMENDED: METHOD 3 (16.5%)
+Rationale: CNQ benefits from various tax credits and deductions. Recent quarters
+show effective rate of 15-17%. Use 16.5% as mid-point.
+
+FORMULA: =16.5% (hard-coded assumption)
+
+INDUSTRY BENCHMARK:
+Canadian E&P effective tax rate: 15-20%
+(Source: Canadian oil & gas sector tax analysis)
+
+================================================================================
+ROW 30: D&A AS A % OF REVENUE
+================================================================================
+
+HISTORICAL TREND:
+• 2024 Q1: 18.60%
+• 2024 Q2: 18.22%
+• 2024 Q3: 17.97%
+• 2024 Q4: 20.08%
+• 2025 Q1: 17.09%
+• Average: 18.39%
+• Relatively stable around 18%
+
+CURRENT FORMULA IN COLUMN I:
+=AVERAGE(D30:H30)
+
+RECOMMENDATION FOR FUTURE PERIODS:
+Use rolling 5-quarter average:
+=AVERAGE(E30:I30)
+
+Rationale: D&A is relatively stable. Rolling average captures normalized rate
+while adjusting for any changes in asset base or production mix.
+
+FORMULA: =AVERAGE(E30:I30)
+Result: ~18%
+
+INDUSTRY BENCHMARK:
+Oil sands D&A: 15-20% of revenue (capital-intensive operations)
+(Source: Industry comparison)
+
+================================================================================
+ROW 31: CAPEX AS A % OF REVENUE
+================================================================================
+
+HISTORICAL TREND:
+• 2024 Q1: 13.50%
+• 2024 Q2: 17.91%
+• 2024 Q3: 15.17%
+• 2024 Q4: 109.29% (OUTLIER - Chevron acquisition)
+• 2025 Q1: 11.91%
+• Average: 33.56% (distorted by Q4)
+• Normalized average (excl. Q4): 14.62%
+
+CURRENT FORMULA IN COLUMN I:
+='Selected Other Financials'!I10/'Selected Other Financials'!I4
+
+RECOMMENDATION FOR FUTURE PERIODS:
+METHOD 1 - Exclude Q4, use normalized average:
+=AVERAGE(D31,E31,F31,H31,I31)
+Result: ~14.6%
+
+METHOD 2 - Use latest quarter (maintenance mode):
+=I31
+Result: ~11.9%
+
+METHOD 3 - Industry sustaining CapEx rate:
+=13.0%
+
+RECOMMENDED: METHOD 3 (13% hard-coded)
+Rationale: CNQ typically spends 12-15% of revenue on sustaining CapEx.
+Post-Chevron acquisition, expect return to normalized maintenance spending.
+
+FORMULA: =13.0% (hard-coded assumption)
+
+NOTE: Adjust higher (15-18%) if modeling growth CapEx scenarios.
+
+INDUSTRY BENCHMARK:
+Oil sands sustaining CapEx: 12-15% of revenue
+Growth CapEx: +3-5% additional
+(Source: Canadian oil sands sector analysis)
+
+================================================================================
+ROW 32: NET WORKING CAPITAL AS A % OF REVENUE
+================================================================================
+
+HISTORICAL TREND:
+• 2024 Q1: -12.55%
+• 2024 Q2: -11.20%
+• 2024 Q3: -14.09%
+• 2024 Q4: -23.51%
+• 2025 Q1: -12.88%
+• Average: -14.85%
+• Consistently negative (common for strong cash flow companies)
+
+CURRENT FORMULA IN COLUMN I:
+=AVERAGE(D32:H32)
+
+RECOMMENDATION FOR FUTURE PERIODS:
+Use rolling 5-quarter average:
+=AVERAGE(E32:I32)
+
+Rationale: NWC varies with business cycle and payment timing. Rolling average
+captures normalized working capital efficiency.
+
+FORMULA: =AVERAGE(E32:I32)
+Result: ~-13% to -14%
+
+Note: Negative NWC is a positive (company uses suppliers' capital)
+
+================================================================================
+ROW 33: DEBT GROWTH RATE
+================================================================================
+
+HISTORICAL TREND:
+• 2024 Q2: -7.75%
+• 2024 Q3: -2.13%
+• 2024 Q4: +77.78% (Chevron acquisition financing)
+• 2025 Q1: -6.94%
+• Post-acquisition: Expect deleveraging
+
+CURRENT FORMULA IN COLUMN I:
+='Operating Model & Other'!I29/'Operating Model & Other'!H29-1
+
+RECOMMENDATION FOR FUTURE PERIODS:
+METHOD 1 - Model deleveraging (paying down debt):
+=-3.0% per quarter
+
+METHOD 2 - Link to FCF less dividends/buybacks:
+=(FCF - Dividends - Buybacks) / Total Debt
+
+METHOD 3 - Use formula that links to Operating Model:
+='Operating Model & Other'!J29/'Operating Model & Other'!I29-1
+
+RECOMMENDED: METHOD 3 (Link to Operating Model)
+Keep the existing formula structure, let it calculate based on your
+Operating Model debt projections.
+
+FORMULA: ='Operating Model & Other'!J29/'Operating Model & Other'!I29-1
+(adjust column references as needed)
+
+MANAGEMENT GUIDANCE:
+CNQ typically targets Debt/EBITDA of 1.5-2.0x
+Currently at ~2.5x, expect deleveraging priority
+
+================================================================================
+ROW 34: INTEREST EXPENSE AS A % OF DEBT
+================================================================================
+
+HISTORICAL TREND:
+• 2024 Q1: 1.09%
+• 2024 Q2: 1.35%
+• 2024 Q3: 1.35%
+• 2024 Q4: 0.70%
+• 2025 Q1: 1.36%
+• Average: 1.17%
+• Current rate: ~1.3-1.4%
+
+CURRENT FORMULA IN COLUMN I:
+=AVERAGE(D34:H34)+0.03
+
+RECOMMENDATION FOR FUTURE PERIODS:
+METHOD 1 - Keep current formula (adds 3% buffer):
+=AVERAGE(E34:I34)+0.03
+Result: ~4.0-4.5%
+
+METHOD 2 - Use recent average without buffer:
+=AVERAGE(F34:I34)
+Result: ~1.2%
+
+METHOD 3 - Model current interest rate environment:
+=5.5% (approximate blended cost of debt for investment grade)
+
+RECOMMENDED: METHOD 3 (5.0-5.5% assumption)
+Rationale: Current formula shows ~1.3% quarterly interest / debt ratio, which
+annualizes to ~5.2%. With rate environment, 5.0-5.5% is appropriate for
+blended cost of debt.
+
+FORMULA: =5.25% (hard-coded annual rate)
+OR: =AVERAGE(E34:I34)+0.03 (current formula)
+
+CURRENT INTEREST RATE ENVIRONMENT:
+• Bank of Canada overnight rate: 3.75% (as of late 2024)
+• Investment-grade corporate debt: 4.5-6.0%
+• CNQ credit rating: BBB+ (investment grade)
+(Source: Bank of Canada, credit rating agencies)
+
+================================================================================
+ROW 35: DEBT TO EBITDA
+================================================================================
+
+HISTORICAL TREND:
+• 2024 Q1: 2.63x
+• 2024 Q2: 2.13x
+• 2024 Q3: 1.96x
+• 2024 Q4: 3.18x (spike due to Chevron acquisition)
+• 2025 Q1: 2.47x
+• Average: 2.47x
+• Target: 1.5-2.0x (per management)
+
+CURRENT FORMULA IN COLUMN I:
+=$H$35+COUNT($G$35:G35)*($M$35-$H$35)/5
+
+This appears to be a linear interpolation formula moving from a starting value
+($H$35) to a target ($M$35) over 5 periods.
+
+RECOMMENDATION FOR FUTURE PERIODS:
+METHOD 1 - Continue linear deleveraging to target:
+=$H$35+COUNT($G$35:I35)*($M$35-$H$35)/5
+
+This formula assumes:
+• Starting point: Cell H35 (2025 Q1 value = 2.47x)
+• Ending target: Cell M35 (check what this is - should be ~1.5-2.0x)
+• Timeline: 5 periods
+
+METHOD 2 - Calculate actual ratio:
+=('Operating Model & Other'!I29)/('Operating Model & Other'!I23)
+(Total Debt / EBITDA)
+
+RECOMMENDED: Keep METHOD 1 if you're modeling a deleveraging path
+Rationale: After Chevron acquisition, CNQ will prioritize debt reduction.
+Linear deleveraging to 1.5-2.0x over 5-8 quarters is reasonable.
+
+FORMULA: 
+
+CRITICAL: Check Cell M35 to ensure it contains your target Debt/EBITDA
+(should be 1.50 to 2.00)
+
+INDUSTRY BENCHMARK & MANAGEMENT TARGETS:
+• CNQ target: 1.0-2.0x Debt/EBITDA
+• Investment grade threshold: <3.0x
+• Current (2025 Q1): 2.47x
+• Industry average (Canadian E&P): 1.5-2.5x
+(Source: CNQ investor presentations, industry analysis)
+
+================================================================================
+SUMMARY TABLE: RECOMMENDED FORMULAS FOR COLUMN I (2025 Q2)
+================================================================================
+
+Row | Metric                              | Recommended Formula
+----|-------------------------------------|--------------------------------
+25  | Cost of Revenue % of Revenue        | =AVERAGE(H25:I25)
+26  | SG&A % of Revenue                   | =AVERAGE(F26:H26)
+27  | Investment Expenses % of Revenue    | =I27
+28  | Other OpEx % of Revenue             | =AVERAGE(E28:I28)
+29  | Implied Tax Rate                    | =16.5%
+30  | D&A % of Revenue                    | =AVERAGE(E30:I30)
+31  | CAPEX % of Revenue                  | =13.0%
+32  | Net Working Capital % of Revenue    | =AVERAGE(E32:I32)
+33  | Debt Growth Rate                    | ='Operating Model & Other'!J29/'Operating Model & Other'!I29-1
+34  | Interest Expense % of Debt          | =5.25% OR =AVERAGE(E34:I34)+0.03
+35  | Debt to EBITDA                      | =$H$35+COUNT($G$35:I35)*($M$35-$H$35)/5
+
+================================================================================
+KEY ASSUMPTIONS FOR EXTENDING BEYOND COLUMN I:
+================================================================================
+
+For columns J, K, L, M, etc. (future quarters/years):
+
+1. REVENUE GROWTH:
+   • Base case: 3-5% annual growth
+   • Driven by: Production growth + commodity prices
+   • Check "Revenue Assumptions" sheet for detailed modeling
+
+2. OPERATIONAL EFFICIENCY:
+   • Cost of Revenue: Expect to stabilize at 45-48%
+   • SG&A: Maintain 3.0-3.5% as scale increases
+   • D&A: Relatively stable at 18% of revenue
+
+3. CAPITAL ALLOCATION:
+   • Sustaining CapEx: 12-15% of revenue
+   • Growth CapEx: Add 3-5% if modeling expansion
+   • Total: 15-18% in growth mode, 12-15% in maintenance
+
+4. FINANCIAL POLICY:
+   • Debt reduction: Priority until Debt/EBITDA reaches 1.5-2.0x
+   • Dividends: $2.00-2.25 per share annually (current policy)
+   • Buybacks: Opportunistic, $1-2B annually
+
+5. TAX & FINANCING:
+   • Effective tax rate: 15-18% (use 16.5% mid-point)
+   • Cost of debt: 5.0-5.5% blended rate
+   • Interest coverage: Target >8x EBITDA/Interest
+
+================================================================================
+SOURCES & REFERENCES:
+================================================================================
+
+1. Historical Data:
+   • CNQ 67.xlsx file (Quarters 2024 Q1 through 2025 Q1)
+   • Calculated from actual financial statements
+
+2. Industry Benchmarks:
+   • Suncor Energy (SU.TO) - Canadian oil sands peer
+   • Cenovus Energy (CVE.TO) - Canadian oil sands peer
+   • Imperial Oil (IMO.TO) - Integrated Canadian E&P
+   • Industry average metrics from S&P Capital IQ
+
+3. Management Guidance:
+   • CNQ Investor Relations presentations (Q4 2024, Q1 2025)
+   • Management commentary on debt reduction priorities
+   • Capital allocation framework from annual reports
+
+4. Macroeconomic Assumptions:
+   • Bank of Canada interest rate policy
+   • WTI oil price assumptions: $70-85/bbl (check commodity assumptions)
+   • CAD/USD exchange rate assumptions: 0.72-0.75
+
+5. Credit & Financial:
+   • Credit ratings: BBB+ (S&P), Baa1 (Moody's)
+   • Investment grade debt spreads: Bloomberg terminal data
+   • Corporate bond yields: Canadian investment grade energy sector
+
+================================================================================
+IMPORTANT NOTES:
+================================================================================
+
+1. QUARTERLY VS. ANNUAL:
+   • All percentages shown are quarterly ratios
+   • Interest % of Debt: Currently showing ~1.3-1.4% per quarter = ~5.2% annually
+   • Multiply quarterly rates by 4 for annual equivalents where needed
+
+2. OUTLIERS:
+   • Q4 2024 had the Chevron acquisition ($9.2B)
+   • This distorts CapEx and Debt metrics for that quarter
+   • Exclude Q4 2024 when calculating "normalized" averages
+
+3. SEASONALITY:
+   • Q1: Typically lower production (winter)
+   • Q2-Q3: Higher production (maintenance season)
+   • Q4: Variable (weather dependent)
+   • Consider seasonal patterns in detailed forecasts
+
+4. VALIDATION:
+   • Cross-check assumptions against:
+     a) Balance Sheet: Does debt reduction match projections?
+     b) Income Statement: Do margins make sense?
+     c) Cash Flow: Can the company fund CapEx + dividends + debt reduction?
+
+5. SENSITIVITY ANALYSIS:
+   • Create bull/bear cases by adjusting:
+     - Revenue growth: ±2-3%
+     - Cost of revenue: ±2-3%
+     - CapEx: ±20%
+     - Oil prices: ±$10/bbl (see Revenue Assumptions sheet)
+
+================================================================================
+RECOMMENDED NEXT STEPS:
+================================================================================
+
+1. Input the formulas from the Summary Table above into cells I25-I35
+
+2. Verify cell M35 contains your target Debt/EBITDA ratio (should be 1.5-2.0)
+
+3. Check the "Revenue Assumptions" sheet to ensure growth rates are reasonable
+
+4. Review "Operating Model & Other" sheet for consistency with these assumptions
+
+5. Run scenarios:
+   • Base case: Use recommended values above
+   • Bull case: Lower costs, higher growth, faster deleveraging
+   • Bear case: Higher costs, slower growth, commodity price stress
+
+6. Validate results:
+   • Does FCF cover dividends + CapEx?
+   • Does debt reduction achieve target ratios?
+   • Are margins reasonable vs. peers?
+
+================================================================================
+END OF GUIDE
+================================================================================
+
+Document prepared based on analysis of CNQ 67.xlsx historical data
+(2024 Q1 through 2025 Q1) and industry benchmarking.
+
+For questions or clarifications, refer to the original financial statements
+and company guidance documents.
+

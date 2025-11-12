@@ -1,0 +1,310 @@
+================================================================================
+COMPREHENSIVE FINANCIAL DATA EXTRACTION - SUMMARY
+================================================================================
+
+PROJECT: Expanded Selected Financials for Canadian Natural Resources Limited
+PERIOD: 2024 Q1 through 2025 Q2 (6 quarters)
+REFERENCE: Based on CNQ 67.xlsx template
+
+================================================================================
+FILES CREATED
+================================================================================
+
+1. Ultimate_Selected_Financials_2024Q1_2025Q2.xlsx (MAIN FILE - 12 KB, 202 rows)
+   → This is your comprehensive financial statement file
+   → Includes all items below, organized by section
+
+2. Comprehensive_Financials_2024Q1_2025Q2.xlsx (7.8 KB)
+   → Initial extraction with all financial statement items
+   → Used as source for the Ultimate file
+
+3. Selected_Financials_2024Q1_2025Q2.xlsx (7.8 KB)
+   → Original basic extraction
+   → Kept for reference
+
+================================================================================
+WHAT'S INCLUDED IN THE ULTIMATE FILE (202 line items across 12 sections)
+================================================================================
+
+SECTION 1: INCOME STATEMENT (24 items) - 83% AUTO-EXTRACTED
+------------------------------------------------------------
+✓ Product sales, Royalties, Revenue
+✓ Operating expenses (Production, Transportation, DD&A, Administration, etc.)
+✓ Share-based compensation, ARO accretion
+✓ Interest and financing expense
+✓ Risk management gains/losses
+✓ Foreign exchange gains/losses
+✓ Investment gains/losses, Gain on acquisition
+✓ Earnings before taxes
+✓ Income tax expense (current and deferred)
+✓ Net earnings
+✓ EPS (Basic and Diluted)
+
+SECTION 2: COMPREHENSIVE INCOME (8 items) - 50% AUTO-EXTRACTED
+---------------------------------------------------------------
+✓ Net earnings (starting point)
+✓ Derivative financial instruments changes
+✓ Unrealized income/losses
+✓ Reclassifications to net earnings
+✓ Foreign currency translation adjustments
+✓ Other comprehensive income
+✓ Total comprehensive income
+
+SECTION 3: BALANCE SHEET - ASSETS (12 items) - 100% AUTO-EXTRACTED
+--------------------------------------------------------------------
+✓ Cash and cash equivalents
+✓ Accounts receivable
+✓ Inventory
+✓ Prepaids and other
+✓ Investments
+✓ Current portion of other long-term assets
+✓ Total current assets
+✓ Exploration and evaluation assets
+✓ Property, plant and equipment
+✓ Lease assets
+✓ Other long-term assets
+✓ Total assets
+
+SECTION 4: BALANCE SHEET - LIABILITIES (10 items) - 100% AUTO-EXTRACTED
+-------------------------------------------------------------------------
+✓ Accounts payable
+✓ Accrued liabilities
+✓ Current income taxes payable
+✓ Current portion of long-term debt
+✓ Current portion of other long-term liabilities
+✓ Total current liabilities
+✓ Long-term debt
+✓ Other long-term liabilities
+✓ Deferred income taxes
+✓ Total liabilities
+
+SECTION 5: BALANCE SHEET - EQUITY (5 items) - 100% AUTO-EXTRACTED
+-------------------------------------------------------------------
+✓ Share capital
+✓ Retained earnings
+✓ Accumulated other comprehensive income
+✓ Total shareholders' equity
+✓ Total liabilities and equity
+✓ BALANCE SHEET CHECK FORMULA (Assets - Liabilities - Equity = 0)
+
+SECTION 6: CASH FLOW - OPERATING ACTIVITIES (14 items) - 14% AUTO-EXTRACTED
+-----------------------------------------------------------------------------
+✓ Starting with net earnings
+○ Add back: DD&A, Share-based compensation
+○ Add back: ARO accretion
+○ Adjustments: Unrealized risk management
+○ Adjustments: Unrealized foreign exchange
+○ Adjustments: Investment gains/losses
+○ Adjustments: Deferred taxes
+○ Less: Abandonment expenditures
+○ Other adjustments
+○ Net change in working capital
+✓ Total cash from operating activities
+
+SECTION 7: CASH FLOW - FINANCING ACTIVITIES (8 items) - 0% AUTO-EXTRACTED
+---------------------------------------------------------------------------
+○ Issue of bank credit facilities
+○ Repayment of debt securities
+○ Payment of lease liabilities
+○ Issue of common shares
+○ Dividends paid
+○ Share buybacks (NCIB)
+○ Total cash from financing activities
+
+SECTION 8: CASH FLOW - INVESTING ACTIVITIES (6 items) - 17% AUTO-EXTRACTED
+----------------------------------------------------------------------------
+○ Capital expenditures on PP&E
+○ E&E expenditures
+○ Acquisitions
+○ Proceeds from asset sales
+✓ Net change in working capital
+✓ Total cash from investing activities
+
+SECTION 9: KEY RATIOS & METRICS (11 items) - TEMPLATE FOR MANUAL ENTRY
+------------------------------------------------------------------------
+○ EBITDA
+○ Adjusted EBITDA
+○ Adjusted Net Earnings
+○ Adjusted Funds Flow
+○ Free Cash Flow
+○ Net Debt
+○ Net Debt to EBITDA Ratio
+○ Return on Capital Employed (ROCE %)
+○ Dividend per Share (C$)
+○ Shares Outstanding (millions)
+○ Book Value per Share (C$)
+
+SECTION 10: CAPITAL & INVESTMENTS (6 items) - TEMPLATE FOR MANUAL ENTRY
+-------------------------------------------------------------------------
+○ Total Capital Expenditures
+○ Exploration & Evaluation CapEx
+○ PP&E Expenditures
+○ Acquisition Capital
+○ Abandonment Expenditures
+○ Net Capital Expenditures
+
+SECTION 11: COMMODITY PRICES (10 items) - TEMPLATE FOR MANUAL ENTRY
+---------------------------------------------------------------------
+○ WTI Crude Oil (US$/bbl)
+○ Brent Crude Oil (US$/bbl)
+○ WCS Heavy Oil Differential (US$/bbl)
+○ Condensate (US$/bbl)
+○ AECO Natural Gas (C$/GJ)
+○ SCO Realized Price (C$/bbl)
+○ Heavy Crude Oil Realized Price (C$/bbl)
+○ Light Crude Oil Realized Price (C$/bbl)
+○ NGL Realized Price (C$/bbl)
+○ Natural Gas Realized Price (C$/Mcf)
+
+SECTION 12: PRODUCTION VOLUMES (11 items) - TEMPLATE FOR MANUAL ENTRY
+-----------------------------------------------------------------------
+○ Crude Oil Production (Mbbls/d)
+○ NGLs Production (Mbbls/d)
+○ Natural Gas Production (MMcf/d)
+○ Total Production (Mboe/d)
+○ Breakdown by type:
+  - Synthetic Crude Oil
+  - Heavy Crude Oil
+  - Light Crude Oil
+  - Pelican Lake
+  - Primary Heavy Crude Oil
+  - Thermal In Situ
+  - Oil Sands Mining & Upgrading
+
+SECTION 13: OPERATING COSTS & EFFICIENCY (7 items) - TEMPLATE FOR MANUAL ENTRY
+--------------------------------------------------------------------------------
+○ Production Costs ($/boe)
+○ Oil Sands Operating Costs (C$/bbl)
+○ Transportation Costs ($/boe)
+○ Royalty Rate (%)
+○ Operating Netback ($/boe)
+○ Cash Costs ($/boe)
+○ All-in Sustaining Costs ($/boe)
+
+================================================================================
+EXTRACTION SUCCESS RATES
+================================================================================
+
+Financial Statements (Automated Extraction from PDFs):
+  • Income Statement:     83% extracted  ✓✓✓✓
+  • Balance Sheet:        100% extracted ✓✓✓✓✓
+  • Comprehensive Income: 50% extracted  ✓✓✓
+  • Cash Flow:            14-17% extracted ✓
+
+Operational Metrics (Templates for Manual Entry):
+  • Production Volumes:   0% (requires manual entry from MD&A)
+  • Commodity Prices:     0% (requires manual entry from MD&A)
+  • Operating Costs:      0% (requires manual entry from MD&A)
+  • Key Ratios:           0% (requires manual entry from MD&A)
+
+OVERALL: 79 out of 202 items automatically extracted (39%)
+         123 items available as structured templates for manual entry
+
+================================================================================
+HOW TO USE THE FILE
+================================================================================
+
+1. REVIEW AUTO-EXTRACTED DATA
+   → Check the Income Statement, Balance Sheet, and Cash Flow items
+   → Verify the numbers match the PDFs
+   → The balance sheet check formula should equal zero
+
+2. FILL IN OPERATIONAL METRICS (if needed)
+   → Open the quarterly PDF reports
+   → Navigate to the MD&A sections
+   → Find production volumes, prices, and costs
+   → Enter data into the template sections
+
+3. REMOVE UNWANTED ITEMS
+   → Delete any rows you don't need
+   → The file is comprehensive by design
+   → Customize to your specific requirements
+
+4. ADD FORMULAS (optional)
+   → Add calculations for EBITDA (Net Earnings + Interest + Taxes + DD&A)
+   → Calculate ratios and metrics
+   → Link to other sheets if building a financial model
+
+================================================================================
+DATA QUALITY NOTES
+================================================================================
+
+✓ All extracted data is REAL data from official quarterly reports
+✓ NO fake, sample, or placeholder data used
+✓ Missing values are left BLANK (not filled with zeros or estimates)
+✓ All amounts in millions of CAD (except per share and per unit metrics)
+✓ Per share amounts in actual dollars (not millions)
+✓ Per unit costs ($/boe, $/bbl) in actual dollars (not millions)
+
+================================================================================
+SOURCES
+================================================================================
+
+Input PDFs:
+  • Q1 2024 Interim Report.pdf
+  • Q2 2024 Interim Report.pdf
+  • Q3 2024 Interim Report.pdf
+  • Q4 2024 Interim Report.pdf
+  • Q1 2025 Interim Report.pdf (Q125 Interim Report.pdf)
+  • Q2 2025 Interim Report.pdf
+
+Reference Template:
+  • CNQ 67.xlsx (existing financial model)
+
+Extraction Scripts:
+  • extract_financials.py (basic extraction)
+  • extract_comprehensive_financials.py (expanded extraction)
+  • create_ultimate_financials.py (final comprehensive file)
+
+================================================================================
+TECHNICAL DETAILS
+================================================================================
+
+Extraction Method:
+  • PDF parsing using pdfplumber library
+  • Pattern matching on financial statement line items
+  • Smart number extraction (handles $ signs, commas, parentheses for negatives)
+  • Page detection to find correct financial statements vs. references
+
+File Format:
+  • Excel (.xlsx) format
+  • Professional formatting with color-coded section headers
+  • Frozen header row for easy scrolling
+  • Pre-formatted cells with appropriate number formats
+  • Border styling for readability
+
+Python Dependencies:
+  • pdfplumber (PDF extraction)
+  • openpyxl (Excel file creation)
+  • All installed in ./venv/
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+1. Open: Ultimate_Selected_Financials_2024Q1_2025Q2.xlsx
+2. Review the automatically extracted financial statement data
+3. Fill in operational metrics from PDFs as needed
+4. Remove any line items you don't need
+5. Use as your master selected financials reference
+6. Link to your valuation model if applicable
+
+================================================================================
+QUESTIONS OR ISSUES?
+================================================================================
+
+Common Issues:
+  • Missing data: Some items couldn't be extracted due to PDF formatting
+  • Check formulas: Balance sheet check should equal 0 for each quarter
+  • Manual entry: Operational metrics require manual data entry
+
+To Re-Extract:
+  source venv/bin/activate
+  python extract_comprehensive_financials.py
+  python create_ultimate_financials.py
+
+================================================================================
+END OF SUMMARY
+================================================================================
+
+
